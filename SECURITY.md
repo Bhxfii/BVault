@@ -14,7 +14,6 @@ Security-sensitive areas include authentication and magic-link handling, Supabas
 
 - GitHub Actions CI runs dependency installation, TypeScript checks, and a production build.
 - CodeQL scans JavaScript/TypeScript source on pushes, pull requests, and a weekly schedule.
-- Dependency Review checks pull requests for newly introduced dependency vulnerabilities.
 - Dependabot proposes weekly dependency and GitHub Actions updates.
 
 These checks reduce risk but do not replace review, browser testing, or live Supabase validation.
@@ -24,8 +23,8 @@ These checks reduce risk but do not replace review, browser testing, or live Sup
 The repository's default branch currently has no branch protection or ruleset. Enable the following in GitHub repository settings:
 
 1. Protect `main`: require changes through pull requests; block force pushes and branch deletion.
-2. Require the `Typecheck and build`, `Dependency Review`, and CodeQL analysis checks to pass before merging. Select the exact check names after their first successful runs.
-3. Enable dependency graph, Dependabot alerts, and Dependabot security updates.
+2. Require the `Typecheck and build` and CodeQL analysis checks to pass before merging. Select the exact check names after their first successful runs.
+3. Enable the dependency graph, Dependabot alerts, and Dependabot security updates. Re-enable the Dependency Review Action after the dependency graph is enabled and accessible to GitHub Actions.
 4. Enable secret scanning and push protection where available.
 5. Enable private vulnerability reporting if available.
 
