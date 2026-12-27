@@ -25,13 +25,13 @@ interface NavItem {
 }
 
 export const MAIN_NAV: NavItem[] = [
-  { href: "/library", label: "Library", icon: LayoutGrid },
-  { href: "/projects", label: "Projects", icon: FolderKanban },
-  { href: "/collections", label: "Collections", icon: Layers, badge: "collections" },
-  { href: "/saved", label: "Saved", icon: Bookmark, badge: "saved" },
+  { href: "/library", label: "✨ Library", icon: LayoutGrid },
+  { href: "/projects", label: "🚀 Projects", icon: FolderKanban },
+  { href: "/collections", label: "📦 Collections", icon: Layers, badge: "collections" },
+  { href: "/saved", label: "💜 Saved", icon: Bookmark, badge: "saved" },
 ];
 
-const ACCOUNT_NAV: NavItem[] = [{ href: "/settings", label: "Profile & settings", icon: SlidersHorizontal }];
+const ACCOUNT_NAV: NavItem[] = [{ href: "/settings", label: "⚙️ Profile & settings", icon: SlidersHorizontal }];
 
 export function Sidebar() {
   const pathname = usePathname();
