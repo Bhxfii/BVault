@@ -8,7 +8,7 @@ import {
   Grid2x2,
   LayoutTemplate,
   Search,
-  Sparkles,
+  Layers,
   Type,
   AudioLines,
   X,
@@ -22,7 +22,7 @@ import { useWorkspace } from "./workspace-provider";
 type SortKey = "featured" | "az" | "newest";
 
 const CATEGORY_ICONS: Record<CategoryId, LucideIcon> = {
-  overlays: Sparkles,
+  overlays: Layers,
   "sound-effects": AudioLines,
   luts: Clapperboard,
   fonts: Type,
@@ -102,7 +102,7 @@ export function LibraryView() {
           </h1>
           <p className="hero-sub">
             Find, save and organise the creative assets behind your next big idea. Browse overlays,
-            sounds, LUTs, fonts and templates — then build collections for every project.
+            sounds, LUTs, fonts and templates, then build collections for every project.
           </p>
         </div>
         <dl className="hero-stats" aria-label="Library summary">
