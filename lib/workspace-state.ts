@@ -12,7 +12,7 @@ export interface StoredState {
   preferences: Preferences;
 }
 
-const LOCAL_DEFAULTS: StoredState = {
+export const LOCAL_DEFAULTS: StoredState = {
   savedIds: DEFAULT_SAVED_IDS,
   collections: DEFAULT_COLLECTIONS,
   preferences: DEFAULT_PREFERENCES,
