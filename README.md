@@ -34,7 +34,7 @@ Assets, projects, and collections currently shown in the app are illustrative sa
 
 ## Getting started
 
-Requirements: Node.js 22 LTS recommended and npm.
+Requirements: Node.js 22 LTS and npm. The repository pins the Node.js major in `.nvmrc`.
 
 ```bash
 git clone https://github.com/Bhxfii/BVault.git
