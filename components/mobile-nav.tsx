@@ -6,11 +6,11 @@ import { Bookmark, FolderKanban, LayoutGrid, Layers, SlidersHorizontal } from "l
 import { useWorkspace } from "./workspace-provider";
 
 const MOBILE_NAV = [
-  { href: "/library", label: "✨ Library", icon: LayoutGrid },
-  { href: "/projects", label: "🚀 Projects", icon: FolderKanban },
-  { href: "/saved", label: "💜 Saved", icon: Bookmark, badge: "saved" as const },
-  { href: "/collections", label: "📦 Collections", icon: Layers, badge: "collections" as const },
-  { href: "/settings", label: "⚙️ Settings", icon: SlidersHorizontal },
+  { href: "/library", label: "Library", icon: LayoutGrid },
+  { href: "/projects", label: "Projects", icon: FolderKanban },
+  { href: "/saved", label: "Saved", icon: Bookmark, badge: "saved" as const },
+  { href: "/collections", label: "Collections", icon: Layers, badge: "collections" as const },
+  { href: "/settings", label: "Settings", icon: SlidersHorizontal },
 ];
 
 export function MobileNav() {
