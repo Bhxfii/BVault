@@ -29,6 +29,9 @@ jobs:
       - name: Dependency security audit
         run: npm audit --audit-level=moderate
 
+      - name: Unit tests
+        run: npm test
+
       - name: TypeScript check
         run: npm run typecheck
 
