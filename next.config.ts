@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// The app is fully client-side. For public static hosting (Sites), build with
-// STATIC_EXPORT=1 to write plain HTML/CSS/JS to `out/`.
+// Static export is used for GitHub Pages preview builds.
 const isStaticExport = process.env.STATIC_EXPORT === "1";
+const isGitHubPages = process.env.GITHUB_PAGES === "1";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
     ? {
         output: "export" as const,
         trailingSlash: true,
+      }
+    : {}),
+  ...(isGitHubPages
+    ? {
+        basePath: "/BVault",
+        assetPrefix: "/BVault/",
       }
     : {}),
 };
