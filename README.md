@@ -5,7 +5,7 @@
 
 BVAULT is a mobile-first workspace concept for digital creators to organise creative assets, projects, and collections in one place.
 
-> **Project status:** Early development. The current application is an interactive first milestone. GitHub Actions currently verifies a clean dependency install, TypeScript check, and production build on pushes and pull requests. Browser-level acceptance, live Supabase authentication/sync, and deployment verification remain in progress. Contributions and practical feedback are welcome.
+> **Project status:** Early development. CI checks clean dependency installation, moderate-or-higher dependency vulnerabilities, TypeScript, production build, and static export. CodeQL source scanning, pull-request dependency review, and weekly Dependabot updates are configured. Browser-level acceptance, live Supabase authentication/sync, and deployment verification remain in progress.
 
 ## What it currently includes
 
@@ -92,6 +92,7 @@ Before submitting a pull request, run:
 ```bash
 npm run typecheck
 npm run build
+STATIC_EXPORT=1 npm run build
 ```
 
 See the [roadmap](ROADMAP.md) for planned work and [security policy](SECURITY.md) for vulnerability reporting.
