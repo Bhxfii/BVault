@@ -3,7 +3,7 @@ name: BVAULT preview
 on:
   push:
     branches:
-      - design/ios-creative-workspace
+      - main
   workflow_dispatch:
 
 permissions:
