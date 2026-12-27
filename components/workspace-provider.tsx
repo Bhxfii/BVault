@@ -17,6 +17,13 @@ import {
   ASSET_MAP,
 } from "@/lib/data";
 import type { Collection, Preferences, SyncStatus } from "@/lib/types";
+import {
+  LOCAL_DEFAULTS,
+  normalizeWorkspaceState,
+  serializeWorkspaceState,
+  shouldResetForAccountSwitch,
+  type StoredState,
+} from "@/lib/workspace-state";
 import { getAuthCallbackUrl, getSupabaseClient } from "@/lib/supabase";
 import { AssetDrawer } from "./asset-drawer";
 
@@ -59,82 +66,6 @@ interface WorkspaceContextValue {
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
-interface StoredState {
-  savedIds: string[];
-  collections: Collection[];
-  preferences: Preferences;
-}
-
-const LOCAL_DEFAULTS: StoredState = {
-  savedIds: DEFAULT_SAVED_IDS,
-  collections: DEFAULT_COLLECTIONS,
-  preferences: DEFAULT_PREFERENCES,
-};
-
-function normalizeSavedIds(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter(
-    (id): id is string => typeof id === "string" && Boolean(ASSET_MAP[id]),
-  );
-}
-
-function normalizeCollections(value: unknown): Collection[] {
-  if (!Array.isArray(value)) return [];
-  const result: Collection[] = [];
-  for (const item of value) {
-    if (!item || typeof item !== "object") continue;
-    const c = item as Partial<Collection>;
-    if (typeof c.id !== "string" || typeof c.name !== "string") continue;
-    result.push({
-      id: c.id,
-      name: c.name,
-      description: typeof c.description === "string" ? c.description : "",
-      assetIds: normalizeSavedIds(c.assetIds),
-      createdAt: typeof c.createdAt === "number" ? c.createdAt : Date.now(),
-    });
-  }
-  return result;
-}
-
-function normalizePreferences(value: unknown): Preferences {
-  const patch =
-    value && typeof value === "object" ? (value as Partial<Preferences>) : {};
-  return {
-    displayName:
-      typeof patch.displayName === "string" && patch.displayName.trim()
-        ? patch.displayName
-        : DEFAULT_PREFERENCES.displayName,
-    role:
-      typeof patch.role === "string" && patch.role.trim()
-        ? patch.role
-        : DEFAULT_PREFERENCES.role,
-    compactCards: Boolean(patch.compactCards),
-    reduceMotion: Boolean(patch.reduceMotion),
-  };
-}
-
-/** Read a state object from local storage or a Supabase row. */
-function normalizeState(value: unknown): StoredState | null {
-  if (!value || typeof value !== "object") return null;
-  const source = value as Record<string, unknown>;
-  const saved = source.savedIds ?? source.saved_ids;
-  const collections = source.collections;
-  const preferences = source.preferences ?? source.prefs;
-  if (!Array.isArray(saved) || !Array.isArray(collections)) return null;
-  return {
-    savedIds: normalizeSavedIds(saved),
-    collections: normalizeCollections(collections),
-    preferences: normalizePreferences(preferences),
-  };
-}
-
-function serializeState(state: StoredState): string {
-  return JSON.stringify({
-    savedIds: state.savedIds,
-    collections: state.collections,
-    preferences: state.preferences,
-  });
-}
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
@@ -160,7 +91,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = normalizeState(JSON.parse(raw));
+        const parsed = normalizeWorkspaceState(JSON.parse(raw));
         if (parsed) {
           setSavedIds(parsed.savedIds);
           setCollections(parsed.collections);
@@ -198,10 +129,11 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     // browser-local workspace. Guest-to-account migration remains supported.
     const previousUserId = cloudUserIdRef.current;
     const previousUserEmail = cloudUserEmailRef.current;
-    const switchingSignedInAccounts =
-      previousUserId !== null &&
-      previousUserId !== userId &&
-      previousUserEmail !== null;
+    const switchingSignedInAccounts = shouldResetForAccountSwitch(
+      previousUserId,
+      previousUserEmail,
+      userId,
+    );
 
     if (switchingSignedInAccounts) {
       localStateRef.current = LOCAL_DEFAULTS;
@@ -232,8 +164,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       }
 
       if (row) {
-        const next = normalizeState(row) ?? LOCAL_DEFAULTS;
-        lastSyncedRef.current = serializeState(next);
+        const next = normalizeWorkspaceState(row) ?? LOCAL_DEFAULTS;
+        lastSyncedRef.current = serializeWorkspaceState(next);
         setSavedIds(next.savedIds);
         setCollections(next.collections);
         setPreferences(next.preferences);
@@ -254,7 +186,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           setSyncStatus("error");
           return;
         }
-        lastSyncedRef.current = serializeState(local);
+        lastSyncedRef.current = serializeWorkspaceState(local);
       }
 
       remoteReadyRef.current = true;
@@ -360,7 +292,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     if (!supabase || !userId) return;
 
     const state: StoredState = { savedIds, collections, preferences };
-    const snapshot = serializeState(state);
+    const snapshot = serializeWorkspaceState(state);
     if (snapshot === lastSyncedRef.current) return;
 
     const generation = syncGenerationRef.current;
