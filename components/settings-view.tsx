@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Check, Info, LogOut, Mail, RotateCcw, ShieldCheck, UserRound } from "lucide-react";
+import { Check, Download, Info, LogOut, Mail, RotateCcw, ShieldCheck, UserRound } from "lucide-react";
+import { createWorkspaceExport } from "@/lib/workspace-export";
 import { DEFAULT_PREFERENCES, SAMPLE_PROJECTS, ASSETS, DEFAULT_COLLECTIONS } from "@/lib/data";
 import { SYNC_LABEL, SYNC_NOTE, isSupabaseConfigured } from "@/lib/supabase";
 import { useWorkspace } from "./workspace-provider";
@@ -34,6 +35,22 @@ export function SettingsView() {
     setSendingLink(false);
     setAuthMessage({ ok: result.ok, text: result.message });
     if (result.ok) setEmail("");
+  };
+
+  const handleExport = () => {
+    const snapshot = createWorkspaceExport({ savedIds, collections, preferences });
+    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `bvault-workspace-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    notify("Workspace export downloaded");
   };
 
   const handleSignOut = async () => {
@@ -292,6 +309,19 @@ export function SettingsView() {
               </button>
             </li>
           </ul>
+
+          <div className="panel-divider" />
+
+          <div className="reset-row">
+            <div>
+              <strong>Export workspace</strong>
+              <span>Download your saves, collections and preferences as a portable JSON file.</span>
+            </div>
+            <button type="button" className="button button-ghost" onClick={handleExport}>
+              <Download size={15} aria-hidden="true" />
+              Export JSON
+            </button>
+          </div>
 
           <div className="panel-divider" />
 
