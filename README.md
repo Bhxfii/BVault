@@ -80,6 +80,7 @@ components/          Workspace shell, views, cards, previews, and provider
 lib/                 Data, types, and Supabase client
 supabase/schema.sql  Database schema and Row Level Security policies
 sites/               Static hosting worker and deployment metadata
+types/               Global TypeScript declarations
 .github/             CI, issue templates, and contribution workflow
 ```
 
@@ -95,7 +96,7 @@ npm run build
 STATIC_EXPORT=1 npm run build
 ```
 
-See the [roadmap](ROADMAP.md) for planned work and [security policy](SECURITY.md) for vulnerability reporting.
+See the [roadmap](ROADMAP.md) for planned work, [data handling notes](DATA_HANDLING.md) for the current storage map, and [security policy](SECURITY.md) for vulnerability reporting.
 
 ## License
 
