@@ -22,8 +22,10 @@ The app can run without Supabase credentials; cloud sync features require the en
 Before opening a pull request, run:
 
 ```bash
+npm audit --audit-level=moderate
 npm run typecheck
 npm run build
+STATIC_EXPORT=1 npm run build
 ```
 
 Also test the affected flow in a browser, including a narrow/mobile viewport when the change affects layout.
