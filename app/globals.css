@@ -139,7 +139,7 @@ svg {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(235, 242, 230, 0.12);
+  background: rgba(220, 235, 255, 0.12);
   border-radius: 99px;
   border: 3px solid var(--bg);
 }
@@ -206,13 +206,13 @@ svg {
 }
 
 .button-ghost {
-  background: rgba(235, 242, 230, 0.035);
+  background: rgba(220, 235, 255, 0.035);
   border-color: var(--border-strong);
   color: var(--text);
 }
 .button-ghost:hover:not(:disabled) {
-  background: rgba(235, 242, 230, 0.075);
-  border-color: rgba(235, 242, 230, 0.24);
+  background: rgba(220, 235, 255, 0.075);
+  border-color: rgba(220, 235, 255, 0.24);
 }
 
 .button-danger {
@@ -238,12 +238,12 @@ svg {
   height: 38px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.03);
+  background: rgba(220, 235, 255, 0.03);
   color: var(--text-soft);
   transition: background 0.18s var(--ease), color 0.18s var(--ease);
 }
 .icon-button:hover {
-  background: rgba(235, 242, 230, 0.08);
+  background: rgba(220, 235, 255, 0.08);
   color: var(--text);
 }
 
@@ -252,7 +252,7 @@ svg {
   font-weight: 500;
   color: var(--muted-strong);
   text-decoration: underline;
-  text-decoration-color: rgba(235, 242, 230, 0.22);
+  text-decoration-color: rgba(220, 235, 255, 0.22);
   text-underline-offset: 3px;
   transition: color 0.18s var(--ease);
   padding: 4px 0;
@@ -267,7 +267,7 @@ svg {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: linear-gradient(145deg, #1d241c, #121613);
+  background: linear-gradient(145deg, #1b2a3d, #111a28);
   border: 1px solid var(--border-strong);
   color: var(--lime);
   font-family: var(--font-mono);
@@ -390,7 +390,7 @@ svg {
   justify-content: space-between;
   padding: 22px 16px 18px;
   background:
-    linear-gradient(180deg, rgba(200, 245, 101, 0.03), transparent 26%),
+    linear-gradient(180deg, rgba(67, 181, 255, 0.03), transparent 26%),
     #0a0e17;
   border-right: 1px solid var(--border);
   overflow-y: auto;
@@ -445,7 +445,7 @@ svg {
   flex: none;
 }
 .nav-link:hover {
-  background: rgba(235, 242, 230, 0.04);
+  background: rgba(220, 235, 255, 0.04);
   color: var(--text);
 }
 .nav-link:hover svg {
@@ -465,7 +465,7 @@ svg {
   min-width: 22px;
   padding: 1px 6px;
   border-radius: 99px;
-  background: rgba(235, 242, 230, 0.07);
+  background: rgba(220, 235, 255, 0.07);
   color: var(--muted-strong);
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -489,7 +489,7 @@ svg {
   padding: 13px;
   border-radius: 14px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.025);
+  background: rgba(220, 235, 255, 0.025);
   color: var(--muted);
 }
 .local-card svg {
@@ -527,7 +527,7 @@ svg {
   transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 .profile-mini:hover {
-  background: rgba(235, 242, 230, 0.04);
+  background: rgba(220, 235, 255, 0.04);
   border-color: var(--border);
 }
 .profile-mini-copy {
@@ -604,7 +604,7 @@ svg {
   color: var(--muted);
 }
 .topbar-crumbs svg {
-  color: rgba(235, 242, 230, 0.24);
+  color: rgba(220, 235, 255, 0.24);
 }
 .topbar-current {
   color: var(--text);
@@ -623,7 +623,7 @@ svg {
   padding: 6px 11px;
   border-radius: 99px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.025);
+  background: rgba(220, 235, 255, 0.025);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -639,7 +639,7 @@ svg {
   padding: 6px 11px;
   border-radius: 99px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.025);
+  background: rgba(220, 235, 255, 0.025);
   color: var(--muted-strong);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -693,7 +693,7 @@ svg {
   padding: 0 10px 0 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.025);
+  background: rgba(220, 235, 255, 0.025);
   color: var(--muted-strong);
   font-size: 12.5px;
   white-space: nowrap;
@@ -711,7 +711,7 @@ svg {
   margin-left: 4px;
   border-radius: 6px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.04);
+  background: rgba(220, 235, 255, 0.04);
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--muted);
@@ -724,7 +724,7 @@ svg {
   height: 36px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.025);
+  background: rgba(220, 235, 255, 0.025);
   color: var(--muted-strong);
   transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
 }
@@ -765,7 +765,7 @@ svg {
   -webkit-tap-highlight-color: transparent;
 }
 .mobile-nav-link:active {
-  background: rgba(235, 242, 230, 0.05);
+  background: rgba(220, 235, 255, 0.05);
 }
 .mobile-nav-link.is-active {
   color: var(--lime);
@@ -794,7 +794,7 @@ svg {
   font-size: 9px;
   font-weight: 700;
   line-height: 1;
-  border: 2px solid #0a0c0b;
+  border: 2px solid #080a10;
   box-sizing: content-box;
 }
 
@@ -944,11 +944,11 @@ svg {
   padding: 0 14px 0 16px;
   border-radius: 15px;
   border: 1px solid var(--border-strong);
-  background: linear-gradient(180deg, rgba(235, 242, 230, 0.045), rgba(235, 242, 230, 0.02));
+  background: linear-gradient(180deg, rgba(220, 235, 255, 0.045), rgba(220, 235, 255, 0.02));
   transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
 .search-field:focus-within {
-  border-color: rgba(200, 245, 101, 0.45);
+  border-color: rgba(67, 181, 255, 0.45);
   box-shadow: 0 0 0 4px rgba(67, 181, 255, 0.09);
 }
 .search-field > svg {
@@ -988,7 +988,7 @@ svg {
   height: 26px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.04);
+  background: rgba(220, 235, 255, 0.04);
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
@@ -997,7 +997,7 @@ svg {
   transition: background 0.18s var(--ease), color 0.18s var(--ease);
 }
 .search-clear:hover {
-  background: rgba(235, 242, 230, 0.09);
+  background: rgba(220, 235, 255, 0.09);
   color: var(--text);
 }
 
@@ -1030,7 +1030,7 @@ svg {
   padding: 0 13px;
   border-radius: 99px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.025);
+  background: rgba(220, 235, 255, 0.025);
   color: var(--muted-strong);
   font-size: 13px;
   font-weight: 500;
@@ -1063,7 +1063,7 @@ svg {
   font-size: 10.5px;
   padding: 1px 6px;
   border-radius: 99px;
-  background: rgba(235, 242, 230, 0.07);
+  background: rgba(220, 235, 255, 0.07);
   color: inherit;
   opacity: 0.82;
 }
@@ -1086,7 +1086,7 @@ svg {
   padding: 0 13px;
   border-radius: 11px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.025);
+  background: rgba(220, 235, 255, 0.025);
   color: var(--muted-strong);
   font-size: 12.5px;
   font-weight: 500;
@@ -1124,7 +1124,7 @@ svg {
   padding: 0 30px 0 33px;
   border-radius: 11px;
   border: 1px solid var(--border);
-  background-color: rgba(235, 242, 230, 0.025);
+  background-color: rgba(220, 235, 255, 0.025);
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
     linear-gradient(135deg, var(--muted) 50%, transparent 50%);
   background-position:
@@ -1198,7 +1198,7 @@ svg {
   min-width: 0;
   border-radius: 20px;
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(235, 242, 230, 0.028), rgba(235, 242, 230, 0.012));
+  background: linear-gradient(180deg, rgba(220, 235, 255, 0.028), rgba(220, 235, 255, 0.012));
   overflow: hidden;
   transition:
     transform 0.25s var(--ease),
@@ -1208,7 +1208,7 @@ svg {
 .asset-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-strong);
-  background: linear-gradient(180deg, rgba(235, 242, 230, 0.045), rgba(235, 242, 230, 0.015));
+  background: linear-gradient(180deg, rgba(220, 235, 255, 0.045), rgba(220, 235, 255, 0.015));
 }
 .asset-card:focus-within {
   border-color: rgba(67, 181, 255, 0.32);
@@ -1242,7 +1242,7 @@ svg {
   padding: 5px 9px;
   border-radius: 99px;
   background: rgba(7, 8, 8, 0.68);
-  border: 1px solid rgba(235, 242, 230, 0.12);
+  border: 1px solid rgba(220, 235, 255, 0.12);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: var(--font-mono);
@@ -1257,7 +1257,7 @@ svg {
   right: 12px;
   padding: 5px 9px;
   border-radius: 99px;
-  background: rgba(200, 245, 101, 0.92);
+  background: rgba(67, 181, 255, 0.92);
   color: var(--lime-ink);
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -1337,7 +1337,7 @@ svg {
   padding: 0 10px;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
-  background: rgba(235, 242, 230, 0.03);
+  background: rgba(220, 235, 255, 0.03);
   color: var(--text-soft);
   font-size: 12px;
   font-weight: 600;
@@ -1350,7 +1350,7 @@ svg {
   -webkit-tap-highlight-color: transparent;
 }
 .save-button:hover {
-  border-color: rgba(200, 245, 101, 0.4);
+  border-color: rgba(67, 181, 255, 0.4);
   color: var(--text);
 }
 .save-button:active {
@@ -1507,13 +1507,13 @@ svg {
 .preview-waveform {
   background:
     radial-gradient(90% 80% at 50% 110%, color-mix(in srgb, var(--p-mid) 32%, transparent), transparent 68%),
-    linear-gradient(180deg, #0a0c0b, var(--p-base));
+    linear-gradient(180deg, #080a10, var(--p-base));
 }
 .preview-waveform::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(235, 242, 230, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(220, 235, 255, 0.045) 1px, transparent 1px);
   background-size: 100% 24px;
   opacity: 0.5;
 }
@@ -1689,7 +1689,7 @@ svg {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(235, 242, 230, 0.04) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(220, 235, 255, 0.04) 1px, transparent 1px);
   background-size: 100% 25%;
   pointer-events: none;
 }
@@ -1782,7 +1782,7 @@ svg {
 .preview-template {
   background:
     radial-gradient(90% 90% at 20% 0%, color-mix(in srgb, var(--p-mid) 22%, transparent), transparent 60%),
-    #0a0c0b;
+    #080a10;
 }
 .tpl-wrap {
   position: absolute;
@@ -2130,7 +2130,7 @@ svg {
 }
 .drawer-byline span {
   margin: 0 3px;
-  color: rgba(235, 242, 230, 0.25);
+  color: rgba(220, 235, 255, 0.25);
 }
 
 .drawer-description {
@@ -2148,7 +2148,7 @@ svg {
   padding: 5px 10px;
   border-radius: 99px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.03);
+  background: rgba(220, 235, 255, 0.03);
   font-size: 11.5px;
   color: var(--muted-strong);
 }
@@ -2163,8 +2163,8 @@ svg {
   gap: 10px;
   padding: 12px 13px;
   border-radius: 13px;
-  border: 1px dashed rgba(200, 245, 101, 0.22);
-  background: rgba(200, 245, 101, 0.04);
+  border: 1px dashed rgba(67, 181, 255, 0.22);
+  background: rgba(67, 181, 255, 0.04);
   color: var(--muted-strong);
 }
 .drawer-note svg {
@@ -2213,7 +2213,7 @@ svg {
   padding: 0 12px;
   border-radius: 11px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.02);
+  background: rgba(220, 235, 255, 0.02);
   color: var(--text-soft);
   font-size: 13.5px;
   text-align: left;
@@ -2266,11 +2266,11 @@ svg {
   padding: 5px 5px 5px 12px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.02);
+  background: rgba(220, 235, 255, 0.02);
   color: var(--muted);
 }
 .collection-create:focus-within {
-  border-color: rgba(200, 245, 101, 0.4);
+  border-color: rgba(67, 181, 255, 0.4);
 }
 .collection-create svg {
   flex: none;
@@ -2303,13 +2303,13 @@ svg {
   padding: 8px;
   border-radius: 13px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.02);
+  background: rgba(220, 235, 255, 0.02);
   text-align: left;
   transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
 }
 .related-item:hover {
   border-color: var(--border-strong);
-  background: rgba(235, 242, 230, 0.045);
+  background: rgba(220, 235, 255, 0.045);
 }
 .related-thumb {
   position: relative;
@@ -2398,7 +2398,7 @@ svg {
   padding: 56px 22px;
   border-radius: 22px;
   border: 1px dashed var(--border-strong);
-  background: rgba(235, 242, 230, 0.015);
+  background: rgba(220, 235, 255, 0.015);
 }
 .empty-icon {
   display: grid;
@@ -2407,7 +2407,7 @@ svg {
   height: 52px;
   border-radius: 16px;
   background: var(--lime-soft);
-  border: 1px solid rgba(200, 245, 101, 0.2);
+  border: 1px solid rgba(67, 181, 255, 0.2);
   color: var(--lime);
   margin-bottom: 6px;
 }
@@ -2445,7 +2445,7 @@ svg {
 .project-card {
   border-radius: 22px;
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(235, 242, 230, 0.028), rgba(235, 242, 230, 0.01));
+  background: linear-gradient(180deg, rgba(220, 235, 255, 0.028), rgba(220, 235, 255, 0.01));
   overflow: hidden;
   transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
 }
@@ -2454,7 +2454,7 @@ svg {
   border-color: var(--border-strong);
 }
 .project-card.is-open {
-  background: linear-gradient(180deg, rgba(235, 242, 230, 0.04), rgba(235, 242, 230, 0.012));
+  background: linear-gradient(180deg, rgba(220, 235, 255, 0.04), rgba(220, 235, 255, 0.012));
 }
 
 .project-main {
@@ -2560,7 +2560,7 @@ svg {
 }
 .status-in-progress {
   color: var(--lime);
-  border-color: rgba(200, 245, 101, 0.22);
+  border-color: rgba(67, 181, 255, 0.22);
   background: var(--lime-soft);
 }
 .status-in-review {
@@ -2570,7 +2570,7 @@ svg {
 }
 .status-archived {
   color: var(--muted);
-  background: rgba(235, 242, 230, 0.03);
+  background: rgba(220, 235, 255, 0.03);
 }
 
 .project-updated {
@@ -2626,14 +2626,14 @@ svg {
 .progress-track {
   height: 4px;
   border-radius: 99px;
-  background: rgba(235, 242, 230, 0.08);
+  background: rgba(220, 235, 255, 0.08);
   overflow: hidden;
 }
 .progress-track span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(200, 245, 101, 0.6), var(--lime));
+  background: linear-gradient(90deg, rgba(67, 181, 255, 0.6), var(--lime));
 }
 
 .project-actions {
@@ -2762,7 +2762,7 @@ svg {
   padding: 11px;
   border-radius: 17px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.02);
+  background: rgba(220, 235, 255, 0.02);
   text-align: left;
   transition:
     border-color 0.2s var(--ease),
@@ -2771,7 +2771,7 @@ svg {
 }
 .collection-card:hover {
   border-color: var(--border-strong);
-  background: rgba(235, 242, 230, 0.04);
+  background: rgba(220, 235, 255, 0.04);
 }
 .collection-card.is-active {
   border-color: var(--lime-line);
@@ -2786,7 +2786,7 @@ svg {
   height: 58px;
   padding: 3px;
   border-radius: 11px;
-  background: #0a0c0b;
+  background: #080a10;
   border: 1px solid var(--border);
   overflow: hidden;
   flex: none;
@@ -2910,16 +2910,16 @@ svg {
   border-radius: 20px;
   border: 1px solid var(--border);
   overflow: hidden;
-  background: rgba(235, 242, 230, 0.02);
+  background: rgba(220, 235, 255, 0.02);
 }
 .skeleton-preview,
 .skeleton-line {
   display: block;
   background: linear-gradient(
     100deg,
-    rgba(235, 242, 230, 0.04) 20%,
-    rgba(235, 242, 230, 0.09) 40%,
-    rgba(235, 242, 230, 0.04) 60%
+    rgba(220, 235, 255, 0.04) 20%,
+    rgba(220, 235, 255, 0.09) 40%,
+    rgba(220, 235, 255, 0.04) 60%
   );
   background-size: 220% 100%;
   animation: shimmer 1.4s linear infinite;
@@ -2963,7 +2963,7 @@ svg {
   padding: 20px 18px;
   border-radius: 20px;
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(235, 242, 230, 0.03), rgba(235, 242, 230, 0.012));
+  background: linear-gradient(180deg, rgba(220, 235, 255, 0.03), rgba(220, 235, 255, 0.012));
 }
 
 .panel-head {
@@ -3152,7 +3152,7 @@ svg {
   text-align: center;
   border-radius: 18px;
   border: 1px solid var(--border);
-  background: rgba(235, 242, 230, 0.025);
+  background: rgba(220, 235, 255, 0.025);
 }
 .auth-callback-card svg {
   color: var(--lime);
@@ -3230,7 +3230,7 @@ svg {
   height: 28px;
   border-radius: 99px;
   border: 1px solid var(--border-strong);
-  background: rgba(235, 242, 230, 0.06);
+  background: rgba(220, 235, 255, 0.06);
   flex: none;
   transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
   -webkit-tap-highlight-color: transparent;
@@ -3518,7 +3518,7 @@ svg {
     width: 38px;
     height: 4px;
     border-radius: 99px;
-    background: rgba(235, 242, 230, 0.22);
+    background: rgba(220, 235, 255, 0.22);
     margin: 10px auto 0;
     flex: none;
   }
