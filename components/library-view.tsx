@@ -95,7 +95,7 @@ export function LibraryView() {
         <div className="hero-copy">
           <span className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            🚀 YOUR CREATOR WORKSPACE · SAMPLE LIBRARY
+            YOUR CREATOR WORKSPACE · SAMPLE LIBRARY
           </span>
           <h1 className="hero-title">
             Your creative universe. <em>All in one place.</em>
