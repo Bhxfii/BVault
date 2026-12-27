@@ -7,19 +7,19 @@ This roadmap describes intended work, not completed features. Priorities may cha
 - [x] Migrate the application into the public `Bhxfii/BVault` repository.
 - [x] Add contribution guidance, issue templates, pull request template, and CI workflow.
 - [x] Publish the MIT license.
-- [ ] Run and pass the first clean CI build.
-- [ ] Verify the documented setup from a fresh clone.
-- [ ] Review authentication, Supabase Row Level Security, and account data flows.
+- [x] Run and pass the clean CI install, TypeScript check, and production build.
+- [x] Verify clean dependency installation and production build from GitHub Actions.
+- [x] Complete the initial source review of Supabase Row Level Security and account data flows. Live Auth verification remains open.
 
 ## Next — Reliability
 
 - [ ] Add focused tests for workspace state and core interactions.
 - [ ] Verify responsive layouts on common mobile and desktop sizes.
 - [ ] Improve empty, loading, and error states.
-- [ ] Document backup, reset, and sync behaviour clearly.
+- [x] Document the current storage and sync behaviour in [DATA_HANDLING.md](DATA_HANDLING.md).
 - [ ] Add accessibility checks for keyboard navigation, labels, and reduced motion.
 
-## Later — Creator workflow
+## Before public launch — Privacy and data lifecycle\n\n- [ ] Publish a user-facing privacy notice based on the deployed Supabase configuration.\n- [ ] Implement workspace export and account deletion/remote-data erasure.\n- [ ] Decide retention, backup/restore, support contact, and data-request handling.\n\n## Later — Creator workflow
 
 - [ ] Evaluate real asset import and metadata workflows.
 - [ ] Improve project-to-asset organisation.
