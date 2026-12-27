@@ -68,3 +68,59 @@ test("default preferences satisfy the workspace preference contract", () => {
   assert.equal(typeof DEFAULT_PREFERENCES.compactCards, "boolean");
   assert.equal(typeof DEFAULT_PREFERENCES.reduceMotion, "boolean");
 });
+
+import { createWorkspaceExport } from "../lib/workspace-export.ts";
+
+test("workspace export is versioned, portable, and excludes authentication details", () => {
+  const exported = createWorkspaceExport(
+    {
+      savedIds: ["snd-01"],
+      collections: [
+        {
+          id: "col-1",
+          name: "Sound picks",
+          description: "Saved audio",
+          assetIds: ["snd-01"],
+          createdAt: 123,
+        },
+      ],
+      preferences: {
+        displayName: "Creator",
+        role: "Editor",
+        compactCards: true,
+        reduceMotion: false,
+      },
+    },
+    "2026-12-28T00:00:00.000Z",
+  );
+
+  assert.equal(exported.format, "bvault-workspace");
+  assert.equal(exported.version, 1);
+  assert.equal(exported.exportedAt, "2026-12-28T00:00:00.000Z");
+  assert.deepEqual(exported.workspace.savedIds, ["snd-01"]);
+  assert.deepEqual(exported.workspace.collections[0].assetIds, ["snd-01"]);
+  assert.deepEqual(exported.workspace.preferences, {
+    displayName: "Creator",
+    role: "Editor",
+    compactCards: true,
+    reduceMotion: false,
+  });
+  assert.equal("email" in exported, false);
+  assert.equal("accessToken" in exported, false);
+});
+
+test("workspace export creates independent snapshots", () => {
+  const input = {
+    savedIds: ["snd-01"],
+    collections: [],
+    preferences: {
+      displayName: "Creator",
+      role: "Editor",
+      compactCards: false,
+      reduceMotion: false,
+    },
+  };
+  const exported = createWorkspaceExport(input);
+  input.savedIds.push("lut-01");
+  assert.deepEqual(exported.workspace.savedIds, ["snd-01"]);
+});
