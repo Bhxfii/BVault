@@ -4071,3 +4071,64 @@ body::before {
     animation: none !important;
   }
 }
+
+
+/* Quality pass: remove decorative excess and harden responsive behaviour */
+:root {
+  --surface: #171222;
+  --surface-2: #20182d;
+  --surface-3: #2b203a;
+}
+body {
+  background-image:
+    radial-gradient(760px 420px at 48% -18%, rgba(130, 83, 184, .14), transparent 72%);
+}
+.hero {
+  background: linear-gradient(145deg, rgba(29, 22, 42, .98), rgba(17, 13, 25, .98));
+  border-color: rgba(219, 199, 245, .11);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+}
+.hero::before {
+  opacity: .52;
+  box-shadow: inset 10px 8px 22px rgba(255,255,255,.10), 0 0 48px rgba(155,95,255,.08);
+}
+.hero::after { opacity: .4; }
+.hero-stats {
+  background: rgba(31, 23, 44, .86);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter: none;
+}
+.asset-card, .collection-card, .project-card, .panel, .collection-detail, .create-panel {
+  background: #191422;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+.asset-card:hover {
+  box-shadow: 0 12px 28px rgba(0,0,0,.18);
+}
+.mobile-nav {
+  background: rgba(24, 19, 34, .97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.mobile-nav-label {
+  font-size: 10px;
+  letter-spacing: -.01em;
+}
+@media (max-width: 1023px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .app-shell, .app-main, .app-content, .view { min-width: 0; max-width: 100%; }
+  .app-content { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .mobile-nav { max-width: calc(100vw - 24px); }
+  .mobile-nav-link { min-width: 0; padding-left: 2px; padding-right: 2px; }
+  .mobile-nav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip-scroller { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  .library-controls, .control-row, .control-tools { max-width: 100%; }
+  .search-field { min-width: 0; width: 100%; }
+}
+@media (max-width: 380px) {
+  .mobile-nav { left: 8px; right: 8px; max-width: calc(100vw - 16px); }
+  .mobile-nav-link { gap: 3px; }
+  .mobile-nav-label { font-size: 9px; }
+  .hero-stats > div { padding-left: 6px; padding-right: 6px; }
+}
