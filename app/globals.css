@@ -4288,3 +4288,138 @@ h1, h2, h3, .hero-title {
 @media (prefers-reduced-motion: reduce) {
   body::after { display: none; }
 }
+
+
+/* WHITE GOLD OBSIDIAN: compact geometry, matte surfaces, restrained motion */
+:root {
+  --bg: #0b0b0d;
+  --bg-soft: #0e0e11;
+  --surface: #121216;
+  --surface-2: #17171b;
+  --surface-3: #1d1d22;
+  --border: rgba(255,255,255,.06);
+  --border-strong: rgba(255,255,255,.11);
+  --text: #edeae4;
+  --text-soft: #c9c5bd;
+  --muted: #85838a;
+  --muted-strong: #a9a6ad;
+  --lime: #c8a96e;
+  --lime-strong: #d6b77a;
+  --lime-ink: #17130b;
+  --lime-soft: rgba(200,169,110,.10);
+  --lime-line: rgba(200,169,110,.24);
+  --danger: #d98278;
+  --danger-soft: rgba(217,130,120,.10);
+  --ease: cubic-bezier(.2,.7,.25,1);
+}
+body {
+  background: var(--bg);
+  background-image: linear-gradient(118deg, rgba(255,255,255,.012), transparent 38%, rgba(200,169,110,.012));
+  overflow-x: clip;
+}
+body::before { display: none; }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: .025;
+  background-image: var(--grain);
+  mix-blend-mode: soft-light;
+}
+::selection { background: rgba(200,169,110,.28); color: var(--text); }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+h1,h2,h3,h4 { letter-spacing: -.03em; }
+.button,.icon-button,.filter-chip,.nav-link,.mobile-nav-link,.asset-card,.collection-card,.project-card {
+  border-radius: 6px;
+}
+.button-small { border-radius: 4px; }
+.icon-button { width: 34px; height: 34px; }
+.button-lime { background: var(--lime); color: var(--lime-ink); }
+.button-lime:hover:not(:disabled) { background: var(--lime-strong); }
+.button-ghost,.icon-button,.search-field,.filter-chip,.saved-toggle,.sort-field {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.sidebar {
+  background: #0e0e11;
+  border-right-color: var(--border);
+}
+.topbar {
+  background: rgba(14,14,17,.94);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: var(--border);
+}
+.mobile-nav {
+  background: rgba(14,14,17,.98);
+  border-top-color: var(--border-strong);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.nav-link.is-active,.mobile-nav-link.is-active {
+  color: var(--lime);
+  background: var(--lime-soft);
+  border-color: var(--lime-line);
+}
+.nav-link.is-active svg { color: var(--lime); }
+.mobile-nav-badge { background: var(--lime); color: var(--lime-ink); }
+.hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  align-items: flex-start;
+  text-align: left;
+}
+.hero::before,.hero::after { display: none !important; }
+.hero-title { letter-spacing: -.04em; }
+.hero-title em { color: var(--lime); }
+.hero-stats {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.hero-stats dd { font-variant-numeric: tabular-nums; }
+.asset-card,.collection-card,.project-card,.panel,.collection-detail,.create-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.asset-card { transition: border-color 160ms ease-out, transform 160ms ease-out; }
+.asset-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(200,169,110,.25);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.collection-card.is-active {
+  border-color: var(--lime-line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.panel-icon,.create-panel-icon,.empty-icon {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--lime);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.eyebrow-dot { background: var(--lime); box-shadow: none; }
+.results-count strong,.results-accent { color: var(--lime); }
+.nav-count,.mobile-nav-badge,.hero-stats dd,.results-count strong {
+  font-variant-numeric: tabular-nums;
+}
+.asset-preview { border-radius: 2px; }
+@media (hover:hover) and (pointer:fine) {
+  .asset-card:hover,.collection-card:hover,.project-card:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::after { display: none; }
+  .view { animation: none !important; }
+  .asset-card,.collection-card,.project-card,.button,.nav-link,.mobile-nav-link {
+    transition: none !important;
+  }
+}
