@@ -91,6 +91,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) befor
 Before submitting a pull request, run:
 
 ```bash
+npm test
 npm run typecheck
 npm run build
 STATIC_EXPORT=1 npm run build
