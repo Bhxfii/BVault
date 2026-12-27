@@ -34,7 +34,8 @@ The SQL schema enables Row Level Security and restricts authenticated row access
 - The Settings screen can sign out and reset the workspace to sample data.
 - Sign-out ends the current session; it does not delete the Supabase account or cloud row.
 - Reset replaces the workspace state; it is not an account deletion or a guaranteed erasure of all copies.
-- The app currently has no explicit workspace export, account deletion, or remote-data erasure flow.
+- The Settings screen supports downloading saved IDs, collections, and preferences as a versioned JSON workspace export. Authentication credentials are not included.
+- The app still has no account deletion or remote-data erasure flow; sign-out and local reset are not substitutes.
 - Browser-only state can be lost when browser data is cleared or the user changes browser/device.
 - There is no end-to-end encrypted media vault or encrypted file-storage layer in the current application.
 
