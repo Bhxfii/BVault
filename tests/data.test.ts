@@ -152,8 +152,8 @@ test("workspace preferences fall back safely when remote values are malformed", 
     compactCards: 1,
     reduceMotion: 0,
   }), {
-    displayName: "Creator",
-    role: "Creator",
+    displayName: "Alex Rivera",
+    role: "Independent creator",
     compactCards: true,
     reduceMotion: false,
   });
