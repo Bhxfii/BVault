@@ -152,6 +152,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const remoteReadyRef = useRef(false);
   const lastSyncedRef = useRef("");
   const cloudUserIdRef = useRef<string | null>(null);
+  const cloudUserEmailRef = useRef<string | null>(null);
   const loadingUserRef = useRef<string | null>(null);
   const syncGenerationRef = useRef(0);
 
@@ -193,10 +194,28 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     if (!supabase) return;
     if (loadingUserRef.current === userId) return;
 
+    // Never seed a different signed-in account from the previous account's
+    // browser-local workspace. Guest-to-account migration remains supported.
+    const previousUserId = cloudUserIdRef.current;
+    const previousUserEmail = cloudUserEmailRef.current;
+    const switchingSignedInAccounts =
+      previousUserId !== null &&
+      previousUserId !== userId &&
+      previousUserEmail !== null;
+
+    if (switchingSignedInAccounts) {
+      localStateRef.current = LOCAL_DEFAULTS;
+      lastSyncedRef.current = "";
+      setSavedIds(DEFAULT_SAVED_IDS);
+      setCollections(DEFAULT_COLLECTIONS);
+      setPreferences(DEFAULT_PREFERENCES);
+    }
+
     loadingUserRef.current = userId;
     const generation = ++syncGenerationRef.current;
     remoteReadyRef.current = false;
     cloudUserIdRef.current = userId;
+    cloudUserEmailRef.current = email;
     setAccountEmail(email);
     setSyncStatus("connecting");
 
@@ -291,6 +310,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
 
         if (event === "SIGNED_OUT") {
           cloudUserIdRef.current = null;
+          cloudUserEmailRef.current = null;
           remoteReadyRef.current = false;
           lastSyncedRef.current = "";
           syncGenerationRef.current += 1;
