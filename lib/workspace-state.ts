@@ -3,8 +3,8 @@ import {
   DEFAULT_PREFERENCES,
   DEFAULT_SAVED_IDS,
   ASSET_MAP,
-} from "./data";
-import type { Collection, Preferences } from "./types";
+} from "./data.ts";
+import type { Collection, Preferences } from "./types.ts";
 
 export interface StoredState {
   savedIds: string[];
