@@ -46,7 +46,7 @@ Do not treat BVAULT as secure storage for confidential source files or as a back
 Define and document:
 1. A user-facing privacy notice that matches the deployed data flows.
 2. Retention and deletion behaviour for browser data, Supabase Auth users, and workspace rows.
-3. Workspace export and account deletion flows, including confirmation and failure handling.
+3. Account deletion and remote-data erasure, including confirmation and failure handling. Workspace JSON export is now implemented.
 4. Supabase deployment region, backup/restore policy, and relevant subprocessors.
 5. A support contact and a process for privacy/data requests.
 
