@@ -95,10 +95,10 @@ export function LibraryView() {
         <div className="hero-copy">
           <span className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            Creator workspace · Sample library
+            🚀 YOUR CREATOR WORKSPACE · SAMPLE LIBRARY
           </span>
           <h1 className="hero-title">
-            Find the right piece. <em>Keep the good ones.</em>
+            Your creative universe. <em>All in one place.</em>
           </h1>
           <p className="hero-sub">
             Search {ASSETS.length} illustrative assets across five categories. Save what fits, then
@@ -228,7 +228,7 @@ export function LibraryView() {
       </div>
 
       {results.length > 0 ? (
-        <div className={`asset-grid${savedOnly || category !== "all" ? " asset-grid-dense" : ""}`}>
+        <div id="asset-library" className={`asset-grid${savedOnly || category !== "all" ? " asset-grid-dense" : ""}`}>
           {results.map((asset) => (
             <AssetCard key={asset.id} asset={asset} />
           ))}
