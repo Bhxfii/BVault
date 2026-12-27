@@ -124,3 +124,65 @@ test("workspace export creates independent snapshots", () => {
   input.savedIds.push("lut-01");
   assert.deepEqual(exported.workspace.savedIds, ["snd-01"]);
 });
+
+import {
+  normalizeSavedIds,
+  normalizeCollections,
+  normalizePreferences,
+  normalizeWorkspaceState,
+  shouldResetForAccountSwitch,
+} from "../lib/workspace-state.ts";
+
+test("workspace normalization drops unknown asset IDs and malformed collections", () => {
+  assert.deepEqual(normalizeSavedIds(["snd-01", "unknown", 7]), ["snd-01"]);
+  assert.deepEqual(
+    normalizeCollections([
+      { id: "ok", name: "Valid", assetIds: ["snd-01", "unknown"], createdAt: 5 },
+      { id: 7, name: "Invalid" },
+      null,
+    ]),
+    [{ id: "ok", name: "Valid", description: "", assetIds: ["snd-01"], createdAt: 5 }],
+  );
+});
+
+test("workspace preferences fall back safely when remote values are malformed", () => {
+  assert.deepEqual(normalizePreferences({
+    displayName: " ",
+    role: 3,
+    compactCards: 1,
+    reduceMotion: 0,
+  }), {
+    displayName: "Creator",
+    role: "Creator",
+    compactCards: true,
+    reduceMotion: false,
+  });
+});
+
+test("workspace state accepts both local and database field names", () => {
+  assert.deepEqual(
+    normalizeWorkspaceState({
+      saved_ids: ["snd-01", "not-real"],
+      collections: [],
+      preferences: { displayName: "Test", role: "Editor" },
+    }),
+    {
+      savedIds: ["snd-01"],
+      collections: [],
+      preferences: {
+        displayName: "Test",
+        role: "Editor",
+        compactCards: false,
+        reduceMotion: false,
+      },
+    },
+  );
+  assert.equal(normalizeWorkspaceState({ savedIds: "invalid", collections: [] }), null);
+});
+
+test("account switching resets only when moving between different signed-in users", () => {
+  assert.equal(shouldResetForAccountSwitch("user-a", "a@example.com", "user-b"), true);
+  assert.equal(shouldResetForAccountSwitch("user-a", null, "user-b"), false);
+  assert.equal(shouldResetForAccountSwitch(null, null, "user-b"), false);
+  assert.equal(shouldResetForAccountSwitch("user-a", "a@example.com", "user-a"), false);
+});
