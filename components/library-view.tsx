@@ -101,8 +101,8 @@ export function LibraryView() {
             Your creative universe. <em>All in one place.</em>
           </h1>
           <p className="hero-sub">
-            Search {ASSETS.length} illustrative assets across five categories. Save what fits, then
-            group it into collections for your projects.
+            Find, save and organise the creative assets behind your next big idea. Browse overlays,
+            sounds, LUTs, fonts and templates — then build collections for every project.
           </p>
         </div>
         <dl className="hero-stats" aria-label="Library summary">
@@ -119,6 +119,11 @@ export function LibraryView() {
             <dd>{String(hydrated ? savedIds.length : 0).padStart(2, "0")}</dd>
           </div>
         </dl>
+        <div className="hero-action">
+          <a className="button button-lime" href="#asset-library">
+            Explore the vault <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
 
       <section className="library-controls" aria-label="Search and filter assets">
