@@ -375,7 +375,7 @@ export function SettingsView() {
               <h2 id="about-title" className="panel-title">
                 About this workspace
               </h2>
-              <p className="panel-sub">BVAULT first milestone — transparent by design.</p>
+              <p className="panel-sub">BVAULT first milestone. Transparent by design.</p>
             </div>
           </div>
 
@@ -420,6 +420,11 @@ export function SettingsView() {
             </p>
           </div>
         </section>
+        <nav className="legal-links" aria-label="Legal information">
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </nav>
+
       </div>
     </div>
   );

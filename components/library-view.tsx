@@ -8,7 +8,7 @@ import {
   Grid2x2,
   LayoutTemplate,
   Search,
-  Sparkles,
+  Layers,
   Type,
   AudioLines,
   X,
@@ -22,7 +22,7 @@ import { useWorkspace } from "./workspace-provider";
 type SortKey = "featured" | "az" | "newest";
 
 const CATEGORY_ICONS: Record<CategoryId, LucideIcon> = {
-  overlays: Sparkles,
+  overlays: Layers,
   "sound-effects": AudioLines,
   luts: Clapperboard,
   fonts: Type,
@@ -95,14 +95,14 @@ export function LibraryView() {
         <div className="hero-copy">
           <span className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            Creator workspace · Sample library
+            YOUR CREATOR WORKSPACE · SAMPLE LIBRARY
           </span>
           <h1 className="hero-title">
-            Find the right piece. <em>Keep the good ones.</em>
+            Your creative universe. <em>All in one place.</em>
           </h1>
           <p className="hero-sub">
-            Search {ASSETS.length} illustrative assets across five categories. Save what fits, then
-            group it into collections for your projects.
+            Find, save and organise the creative assets behind your next big idea. Browse overlays,
+            sounds, LUTs, fonts and templates, then build collections for every project.
           </p>
         </div>
         <dl className="hero-stats" aria-label="Library summary">
@@ -119,6 +119,11 @@ export function LibraryView() {
             <dd>{String(hydrated ? savedIds.length : 0).padStart(2, "0")}</dd>
           </div>
         </dl>
+        <div className="hero-action">
+          <a className="button button-lime" href="#asset-library">
+            Explore the vault <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
 
       <section className="library-controls" aria-label="Search and filter assets">
@@ -228,7 +233,7 @@ export function LibraryView() {
       </div>
 
       {results.length > 0 ? (
-        <div className={`asset-grid${savedOnly || category !== "all" ? " asset-grid-dense" : ""}`}>
+        <div id="asset-library" className={`asset-grid${savedOnly || category !== "all" ? " asset-grid-dense" : ""}`}>
           {results.map((asset) => (
             <AssetCard key={asset.id} asset={asset} />
           ))}

@@ -99,7 +99,7 @@ export const ASSETS: Asset[] = [
   },
   {
     id: "snd-01",
-    name: "Sub Pulse — Deep Hit",
+    name: "Sub Pulse - Deep Hit",
     category: "sound-effects",
     creator: "Studio Sample",
     description:
@@ -120,7 +120,7 @@ export const ASSETS: Asset[] = [
       "Short tape stops and rewinds for jump cuts, behind-the-scenes edits and reels.",
     meta: "WAV · 48 kHz · 9 transitions",
     tags: ["tape", "transition", "retro"],
-    palette: ["#0d0b12", "#6d5ab5", "#d9c7ff"],
+    palette: ["#0d0b12", "#8a7558", "#e6dccb"],
     previewKind: "waveform",
     variant: 1,
   },
@@ -279,7 +279,7 @@ export const ASSETS: Asset[] = [
       "Cover art and audiogram frames that share one typographic grid. Square and portrait.",
     meta: "1:1 & 9:16 · 5 layouts",
     tags: ["podcast", "cover", "audio"],
-    palette: ["#120d1a", "#8a63d2", "#f0e9ff"],
+    palette: ["#120d1a", "#9a805e", "#e8e0d2"],
     previewKind: "template",
     variant: 2,
   },
@@ -301,7 +301,7 @@ export const ASSETS: Asset[] = [
 export const SAMPLE_PROJECTS: Project[] = [
   {
     id: "prj-01",
-    title: "Field Notes — Episode 04",
+    title: "Field Notes - Episode 04",
     client: "Personal series",
     type: "Documentary series",
     status: "In progress",
@@ -314,7 +314,7 @@ export const SAMPLE_PROJECTS: Project[] = [
   },
   {
     id: "prj-02",
-    title: "Atelier Nord — Studio Reel",
+    title: "Atelier Nord - Studio Reel",
     client: "Atelier Nord (sample client)",
     type: "Brand film",
     status: "In review",
@@ -336,7 +336,7 @@ export const SAMPLE_PROJECTS: Project[] = [
     description:
       "Weekly interview show. Building a reusable cover system, lower thirds and a soft tape transition.",
     assetIds: ["tpl-03", "snd-02", "fnt-03", "lut-03"],
-    palette: ["#110d18", "#7f63b8", "#e9defc"],
+    palette: ["#110d18", "#8c765d", "#e8dfd1"],
   },
   {
     id: "prj-04",
@@ -358,7 +358,7 @@ export const DEFAULT_SAVED_IDS = ["lut-01", "fnt-01", "snd-02", "tpl-01"];
 export const DEFAULT_COLLECTIONS: Collection[] = [
   {
     id: "col-night",
-    name: "Night City — Episode 04",
+    name: "Night City - Episode 04",
     description: "Grade, titles and texture for the current documentary episode.",
     assetIds: ["lut-01", "tpl-01", "ovl-03"],
     createdAt: 1,
@@ -372,7 +372,7 @@ export const DEFAULT_COLLECTIONS: Collection[] = [
   },
   {
     id: "col-reel",
-    name: "Client — Atelier Nord",
+    name: "Client - Atelier Nord",
     description: "Type, transitions and paper texture for the studio reel.",
     assetIds: ["ovl-04", "fnt-01", "snd-01"],
     createdAt: 3,

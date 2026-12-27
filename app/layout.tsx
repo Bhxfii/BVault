@@ -7,14 +7,27 @@ import { AppShell } from "@/components/app-shell";
 export const metadata: Metadata = {
   title: "BVAULT — The Creator's Workspace",
   description:
-    "BVAULT is the creator workspace for assets, projects and collections. First milestone with illustrative sample assets.",
+    "Organise creator assets, save references, and group resources into collections and projects with BVAULT.",
+  applicationName: "BVAULT",
+  metadataBase: new URL("https://bhxfii.github.io/BVault/"),
+  openGraph: {
+    title: "BVAULT — The Creator's Workspace",
+    description: "A focused workspace for creative assets, collections and projects.",
+    siteName: "BVAULT",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "BVAULT — The Creator's Workspace",
+    description: "A focused workspace for creative assets, collections and projects.",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#070808",
+  themeColor: "#0b0b0d",
   colorScheme: "dark",
 };
 
