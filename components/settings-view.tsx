@@ -420,6 +420,11 @@ export function SettingsView() {
             </p>
           </div>
         </section>
+        <nav className="legal-links" aria-label="Legal information">
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </nav>
+
       </div>
     </div>
   );
