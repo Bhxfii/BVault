@@ -4132,3 +4132,31 @@ body {
   .mobile-nav-label { font-size: 9px; }
   .hero-stats > div { padding-left: 6px; padding-right: 6px; }
 }
+
+
+.not-found-page {
+  min-height: min(72vh, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(28px, 7vw, 76px) 8px;
+}
+.not-found-mark {
+  color: rgba(190, 148, 239, .16);
+  font-size: clamp(90px, 22vw, 190px);
+  font-weight: 850;
+  line-height: .82;
+  letter-spacing: -.09em;
+}
+.not-found-page .eyebrow { margin-top: 28px; }
+.not-found-page h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(32px, 6vw, 54px);
+  letter-spacing: -.055em;
+  line-height: 1.04;
+}
+.not-found-copy { max-width: 480px; color: var(--muted-strong); line-height: 1.7; }
+.not-found-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
