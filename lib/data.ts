@@ -301,7 +301,7 @@ export const ASSETS: Asset[] = [
 export const SAMPLE_PROJECTS: Project[] = [
   {
     id: "prj-01",
-    title: "Field Notes — Episode 04",
+    title: "Field Notes - Episode 04",
     client: "Personal series",
     type: "Documentary series",
     status: "In progress",
@@ -314,7 +314,7 @@ export const SAMPLE_PROJECTS: Project[] = [
   },
   {
     id: "prj-02",
-    title: "Atelier Nord — Studio Reel",
+    title: "Atelier Nord - Studio Reel",
     client: "Atelier Nord (sample client)",
     type: "Brand film",
     status: "In review",
