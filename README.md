@@ -5,7 +5,7 @@
 
 BVAULT is a mobile-first workspace concept for digital creators to organise creative assets, projects, and collections in one place.
 
-> **Project status:** Early development. CI checks clean dependency installation, moderate-or-higher dependency vulnerabilities, TypeScript, production build, and static export. CodeQL source scanning, pull-request dependency review, and weekly Dependabot updates are configured. Browser-level acceptance, live Supabase authentication/sync, and deployment verification remain in progress.
+> **Project status:** Early development. CI checks clean dependency installation, moderate-or-higher dependency vulnerabilities, TypeScript, production build, and static export. CodeQL source scanning and weekly Dependabot updates are configured. CI runs `npm audit --audit-level=moderate` against the lockfile. Browser-level acceptance, live Supabase authentication/sync, and deployment verification remain in progress.
 
 ## What it currently includes
 
