@@ -2359,8 +2359,8 @@ svg {
   gap: 9px;
   padding: 11px 16px;
   border-radius: 99px;
-  background: #edf1e6;
-  color: #10130d;
+  background: #dff3ff;
+  color: #071521;
   font-size: 13px;
   font-weight: 500;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
@@ -2370,7 +2370,7 @@ svg {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5d8a12;
+  background: #168ed0;
   flex: none;
 }
 
