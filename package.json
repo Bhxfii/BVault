@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:browser": "node --test tests/workspace.browser.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
@@ -20,6 +21,7 @@
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "playwright": "1.66.1",
     "typescript": "^5.8.0"
   },
   "overrides": {
