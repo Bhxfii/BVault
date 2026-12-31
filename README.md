@@ -52,8 +52,23 @@ npm run dev          # development server
 npm run typecheck    # TypeScript check
 npm run build        # production build
 npm run start        # serve production build
+npm run test:browser # local browser workspace regressions (see below)
 STATIC_EXPORT=1 npm run build  # static export to out/
 ```
+
+## Browser workspace regression tests
+
+The browser tests cover the local-only save/unsave and collection lifecycle on desktop and mobile viewports. They use fresh browser contexts and illustrative sample assets, block external network requests, and do not require (or exercise) a real Supabase account.
+
+With no Supabase environment variables configured, install Chromium and build/start the local app:
+
+```bash
+npx playwright install chromium
+npm run build
+npm run start -- --hostname 127.0.0.1 --port 3210
+```
+
+In a second terminal, run `npm run test:browser`. The tests only target `http://127.0.0.1:3210`. If Chromium is already installed, set `BVAULT_CHROMIUM_EXECUTABLE` to the executable path instead of downloading a browser. The existing `npm test` unit suite does not require Chromium. Live auth/sync testing remains separate.
 
 ## Optional Supabase setup
 
